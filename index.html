@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="chat.css" />
 </head>
 <body>
   <header class="site-header container">
@@ -136,5 +137,38 @@
   </footer>
 
   <script src="script.js"></script>
+  <button id="mm-launch" type="button" aria-haspopup="dialog" aria-controls="mm-chat" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/>
+      <path d="M7 9h10M7 13h6"/>
+    </svg>
+    Message Us
+  </button>
+  <dialog id="mm-chat" aria-labelledby="mm-title" aria-describedby="mm-status">
+    <div class="mm-bar">
+      <strong id="mm-title">Method &amp; Motion | Client Services</strong>
+      <button type="button" aria-label="Minimize chat" title="Minimize chat" autofocus>−</button>
+      <button type="button" aria-label="Close and clear chat" title="Close and clear chat">×</button>
+    </div>
+    <div id="mm-status">
+      <strong>Preview mode · Offline</strong>
+      Use sample text only. Nothing is sent. Closing clears the chat.
+    </div>
+    <div class="mm-thread" tabindex="0" role="region" aria-label="Conversation">
+      <div class="mm-welcome">Hi! Welcome to Method &amp; Motion.<br>How can we help improve your business today?</div>
+      <div class="mm-options" role="group" aria-label="Quick options">
+        <button>Explore your services</button>
+        <button>Ask about LumaKo</button>
+        <button>Discuss a business project</button>
+        <button>Other inquiries</button>
+      </div>
+      <div role="log" aria-label="Local messages" aria-live="polite"></div>
+    </div>
+    <form autocomplete="off">
+      <input type="text" aria-label="Sample message" aria-describedby="mm-status" placeholder="Type a sample message…" maxlength="1000" spellcheck="false" autocorrect="off" autocomplete="off">
+      <button type="submit" aria-label="Send to local preview" disabled>Send</button>
+    </form>
+  </dialog>
+  <script src="chat.js"></script>
 </body>
 </html>
