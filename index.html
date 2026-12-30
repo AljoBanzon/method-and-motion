@@ -148,24 +148,29 @@
       <button type="button" aria-label="Minimize chat" title="Minimize chat" autofocus>−</button>
       <button type="button" aria-label="Close and clear chat" title="Close and clear chat">×</button>
     </div>
-    <div id="mm-status">
-      <strong>Preview mode · Offline</strong>
-      Use sample text only. Nothing is sent. Closing clears the chat.
-    </div>
-    <div class="mm-thread" tabindex="0" role="region" aria-label="Conversation">
+    <div id="mm-status"><strong>Checking availability…</strong></div>
+    <div class="mm-thread" tabindex="0" role="region" aria-label="Send an inquiry">
       <div class="mm-welcome">Hi! Welcome to Method &amp; Motion.<br>How can we help improve your business today?</div>
-      <div class="mm-options" role="group" aria-label="Quick options">
-        <button>Explore your services</button>
-        <button>Ask about LumaKo</button>
-        <button>Discuss a business project</button>
-        <button>Other inquiries</button>
-      </div>
-      <div role="log" aria-label="Local messages" aria-live="polite"></div>
+      <form autocomplete="off" method="post">
+        <label>Inquiry topic
+          <select name="inquiry_topic" required>
+            <option value="">Choose a topic</option>
+            <option>Explore your services</option>
+            <option>Ask about LumaKo</option>
+            <option>Discuss a business project</option>
+            <option>Other inquiries</option>
+          </select>
+        </label>
+        <p>We use your name and email to reply to your inquiry. Please leave out passwords, payment details and sensitive information.</p>
+        <label>Name<input name="customer_name" required maxlength="100"></label>
+        <label>Email address<input type="email" name="customer_email" required maxlength="254"></label>
+        <label>Message<textarea name="message" required rows="4" maxlength="2000"></textarea></label>
+        <div id="mm-check"></div>
+        <button type="submit" disabled>Send inquiry</button>
+      </form>
+      <div role="status" tabindex="-1" id="mm-result"></div>
+      <button id="mm-retry" hidden>Retry verification</button>
     </div>
-    <form autocomplete="off">
-      <input type="text" aria-label="Sample message" aria-describedby="mm-status" placeholder="Type a sample message…" maxlength="1000" spellcheck="false" autocorrect="off" autocomplete="off">
-      <button type="submit" aria-label="Send to local preview" disabled>Send</button>
-    </form>
   </dialog>
   <script src="chat.js"></script>
 </body>
